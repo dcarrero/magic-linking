@@ -88,12 +88,12 @@ export function useServerLinkActions( options: Options ): ServerLinkActions {
 								/* translators: %s: title of the entry that got the link. */
 								__( 'Link added in “%s”.', 'magic-linking' ),
 								suggestion.source.title ?? ''
-						  )
+							)
 						: sprintf(
 								/* translators: %s: title of the destination. */
 								__( 'Link to “%s” added.', 'magic-linking' ),
 								suggestion.target.title ?? ''
-						  );
+							);
 				const ids = [ suggestion.source.id, suggestion.target.id ];
 				const ghost =
 					direction === 'inbound' && ghostOnLink

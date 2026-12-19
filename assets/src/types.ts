@@ -6,12 +6,7 @@
 export type LinkStatus = 'orphan' | 'low' | 'over' | 'ok' | 'excluded';
 
 export type ReportFilter =
-	| 'all'
-	| 'orphans'
-	| 'low'
-	| 'over'
-	| 'broken'
-	| 'excluded';
+	'all' | 'orphans' | 'low' | 'over' | 'broken' | 'excluded';
 
 export type SortKey =
 	| 'title'
@@ -126,12 +121,7 @@ export interface BrokenResponse extends Paged {
 }
 
 export type JobStatus =
-	| 'queued'
-	| 'running'
-	| 'paused'
-	| 'done'
-	| 'failed'
-	| 'cancelled';
+	'queued' | 'running' | 'paused' | 'done' | 'failed' | 'cancelled';
 
 export interface Job {
 	id: number;
@@ -321,12 +311,7 @@ export interface Boot {
 	/** Mínimo y máximo de los ajustes numéricos, tal como los aplica el servidor (`Settings::INT_RANGES`). */
 	intRanges?: Record< string, [ number, number ] >;
 	initialTab?:
-		| 'report'
-		| 'broken'
-		| 'history'
-		| 'rules'
-		| 'status'
-		| 'settings';
+		'report' | 'broken' | 'history' | 'rules' | 'status' | 'settings';
 	tabUrls?: Record<
 		'report' | 'broken' | 'history' | 'rules' | 'status' | 'settings',
 		string

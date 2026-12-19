@@ -424,11 +424,11 @@ export function HistoryEntryGroup( { entry, origin, ai, onChange }: Props ) {
 							? __(
 									'Undo all changes in this entry?',
 									'magic-linking'
-							  )
+								)
 							: __(
 									'Redo all changes in this entry?',
 									'magic-linking'
-							  )
+								)
 					}
 					confirmLabel={
 						pending.mode === 'undo'
@@ -451,12 +451,12 @@ export function HistoryEntryGroup( { entry, origin, ai, onChange }: Props ) {
 									),
 									entry.active.toLocaleString(),
 									title
-							  ) +
-							  ' ' +
-							  __(
+								) +
+								' ' +
+								__(
 									'If the entry was edited afterwards, only the link is touched; anything that cannot be undone safely is left alone and listed so you can fix it by hand.',
 									'magic-linking'
-							  )
+								)
 							: sprintf(
 									/* translators: 1: number of links, 2: entry title. */
 									_n(
@@ -467,12 +467,12 @@ export function HistoryEntryGroup( { entry, origin, ai, onChange }: Props ) {
 									),
 									entry.undone.toLocaleString(),
 									title
-							  ) +
-							  ' ' +
-							  __(
+								) +
+								' ' +
+								__(
 									'Any spot edited since is left alone and listed.',
 									'magic-linking'
-							  ) }
+								) }
 					</p>
 				</ConfirmModal>
 			) }
@@ -589,7 +589,7 @@ function ChangeRow( { change, title, disabled, onRun }: RowProps ) {
 									),
 									anchor,
 									title
-							  )
+								)
 							: sprintf(
 									/* translators: 1: anchor text, 2: entry title. */
 									__(
@@ -598,7 +598,7 @@ function ChangeRow( { change, title, disabled, onRun }: RowProps ) {
 									),
 									anchor,
 									title
-							  )
+								)
 					}
 					onClick={ () => onRun( undone ? 'redo' : 'undo' ) }
 				>

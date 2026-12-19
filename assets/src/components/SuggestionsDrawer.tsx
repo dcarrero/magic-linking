@@ -104,11 +104,11 @@ export function SuggestionsDrawer( {
 			);
 		} else if ( kind === 'page' ) {
 			const pages = inbound
-				? ( data as { total_pages?: number } ).total_pages ?? 1
+				? ( ( data as { total_pages?: number } ).total_pages ?? 1 )
 				: Math.max(
 						1,
 						Math.ceil( data.items.length / OUTBOUND_PER_PAGE )
-				  );
+					);
 			speak(
 				sprintf(
 					/* translators: 1: current page, 2: total pages. */
@@ -122,11 +122,11 @@ export function SuggestionsDrawer( {
 	}, [ data, inbound, page ] );
 
 	const totalPages = inbound
-		? ( data as { total_pages?: number } | null )?.total_pages ?? 1
+		? ( ( data as { total_pages?: number } | null )?.total_pages ?? 1 )
 		: Math.max(
 				1,
 				Math.ceil( ( data?.items.length ?? 0 ) / OUTBOUND_PER_PAGE )
-		  );
+			);
 	// Si se enlaza o descarta lo último de una página y esta deja de existir, se vuelve a la última.
 	useEffect( () => {
 		if ( ! loading && page > totalPages ) {
@@ -154,13 +154,13 @@ export function SuggestionsDrawer( {
 	// es del cliente y se parte en páginas; el estado de cada tarjeta es el de su par origen-destino en todas ellas.
 	const all = inbound
 		? withGhosts( data?.items ?? [], statuses )
-		: data?.items ?? [];
+		: ( data?.items ?? [] );
 	const items = inbound
 		? all
 		: all.slice(
 				( page - 1 ) * OUTBOUND_PER_PAGE,
 				page * OUTBOUND_PER_PAGE
-		  );
+			);
 
 	const refreshInbound = useCallback(
 		() => setVersion( ( v ) => v + 1 ),
@@ -206,12 +206,12 @@ export function SuggestionsDrawer( {
 							/* translators: %s: entry title. */
 							__( 'Inbound suggestions: %s', 'magic-linking' ),
 							title
-					  )
+						)
 					: sprintf(
 							/* translators: %s: entry title. */
 							__( 'Outbound suggestions: %s', 'magic-linking' ),
 							title
-					  )
+						)
 			}
 			onRequestClose={ onClose }
 			className="magiclinking-drawer"
@@ -223,11 +223,11 @@ export function SuggestionsDrawer( {
 						? __(
 								'Sentences in other entries where a link to this one fits. Each link is added right away, one at a time, without opening the editor of that entry, and you can undo it.',
 								'magic-linking'
-						  )
+							)
 						: __(
 								'Sentences in this entry where a link to another entry fits. Each link is added right away, one at a time, without opening the editor, and you can undo it.',
 								'magic-linking'
-						  ) }
+							) }
 				</p>
 				<div className="magiclinking-panel__toolbar">
 					<Button
@@ -310,11 +310,11 @@ export function SuggestionsDrawer( {
 										? __(
 												'Inbound suggestions pages',
 												'magic-linking'
-										  )
+											)
 										: __(
 												'Outbound suggestions pages',
 												'magic-linking'
-										  )
+											)
 								}
 								page={ page }
 								totalPages={ totalPages }

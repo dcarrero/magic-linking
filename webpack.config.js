@@ -1,11 +1,10 @@
 /**
- * Configuración de @wordpress/scripts con un ajuste: el runtime JSX (`react/jsx-runtime`) se
- * incluye en el paquete en vez de pedirlo a WordPress. El script `react-jsx-runtime` solo existe
- * desde WordPress 6.6 y el plugin admitía desde 6.5 (ahora 6.9); ocupa 1 KB.
+ * Configuración de @wordpress/scripts con dos entradas más. React y su runtime JSX los pone WordPress
+ * (`react-jsx-runtime`, desde la 6.6; el plugin pide 6.9): si se incluyera el de node_modules y fuera de
+ * otra versión mayor que el de WordPress, las pantallas no se pintarían.
  */
 const path = require( 'path' );
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
-const DependencyExtractionWebpackPlugin = require( '@wordpress/dependency-extraction-webpack-plugin' );
 
 module.exports = {
 	...defaultConfig,
@@ -16,17 +15,4 @@ module.exports = {
 		editor: path.resolve( __dirname, 'assets/src/editor.tsx' ),
 		classic: path.resolve( __dirname, 'assets/src/classic.tsx' ),
 	} ),
-	plugins: [
-		...defaultConfig.plugins.filter(
-			( plugin ) =>
-				plugin.constructor.name !== 'DependencyExtractionWebpackPlugin'
-		),
-		new DependencyExtractionWebpackPlugin( {
-			requestToExternal: ( request ) =>
-				request === 'react/jsx-runtime' ||
-				request === 'react/jsx-dev-runtime'
-					? false
-					: undefined,
-		} ),
-	],
 };

@@ -45,12 +45,12 @@ export function summaryText(
 ): string {
 	const bad = ( counts.manual ?? 0 ) + ( counts.failed ?? 0 );
 	const good = redo
-		? counts.redone ?? 0
+		? ( counts.redone ?? 0 )
 		: ( counts.restored ?? 0 ) +
-		  ( counts.link_removed ?? 0 ) +
-		  ( counts.fix_reverted ?? 0 ) +
-		  ( counts.already_gone ?? 0 ) +
-		  ( counts.already_undone ?? 0 );
+			( counts.link_removed ?? 0 ) +
+			( counts.fix_reverted ?? 0 ) +
+			( counts.already_gone ?? 0 ) +
+			( counts.already_undone ?? 0 );
 
 	if ( bad === 0 ) {
 		return redo
@@ -63,7 +63,7 @@ export function summaryText(
 						'magic-linking'
 					),
 					good.toLocaleString()
-			  )
+				)
 			: sprintf(
 					/* translators: %s: number of links. */
 					_n(
@@ -73,7 +73,7 @@ export function summaryText(
 						'magic-linking'
 					),
 					good.toLocaleString()
-			  );
+				);
 	}
 
 	return redo
@@ -85,7 +85,7 @@ export function summaryText(
 				),
 				good.toLocaleString(),
 				bad.toLocaleString()
-		  )
+			)
 		: sprintf(
 				/* translators: 1: links undone, 2: links that need attention. */
 				__(
@@ -94,7 +94,7 @@ export function summaryText(
 				),
 				good.toLocaleString(),
 				bad.toLocaleString()
-		  );
+			);
 }
 
 /**

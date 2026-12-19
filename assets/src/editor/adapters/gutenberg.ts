@@ -161,15 +161,13 @@ function tableTargets( block: Block, out: Target[] ): void {
 						String(
 							(
 								current.attributes[ section ] as
-									| TableRow[]
-									| undefined
+									TableRow[] | undefined
 							 )?.[ r ]?.cells?.[ c ]?.content ?? ''
 						),
 					write: ( current, html ) => ( {
 						[ section ]: (
 							( current.attributes[ section ] as
-								| TableRow[]
-								| undefined ) ?? []
+								TableRow[] | undefined ) ?? []
 						).map( ( currentRow, i ) =>
 							i === r
 								? {
@@ -180,10 +178,10 @@ function tableTargets( block: Block, out: Target[] ): void {
 													? {
 															...cell,
 															content: html,
-													  }
+														}
 													: cell
 										),
-								  }
+									}
 								: currentRow
 						),
 					} ),
@@ -448,7 +446,7 @@ export function gutenbergAdapter(
 									selection,
 									prepared,
 									options.linkIn
-							  ),
+								),
 				};
 			}
 			const target = targets.find( ( t ) => t.key === found.key );
@@ -475,11 +473,8 @@ export function gutenbergAdapter(
 
 			const linked = value.formats
 				.slice( found.start, found.end )
-				.some(
-					( formats ) =>
-						formats?.some(
-							( format ) => format.type === 'core/link'
-						)
+				.some( ( formats ) =>
+					formats?.some( ( format ) => format.type === 'core/link' )
 				);
 			if ( linked ) {
 				return { ok: false, reason: 'already_linked' };

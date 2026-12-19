@@ -94,7 +94,7 @@ export function CategoryList( { group, selected, full, onToggle }: Props ) {
 									'magic-linking'
 								),
 								hidden
-						  )
+							)
 						: '' }
 				</p>
 			) }

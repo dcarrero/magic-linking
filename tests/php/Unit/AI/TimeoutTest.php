@@ -47,7 +47,9 @@ final class TimeoutTest extends TestCase {
 	}
 
 	public function test_scrub_hides_google_openai_anthropic_and_openrouter_keys_but_not_look_alikes(): void {
-		$out = Failure::scrub( 'API key AIzaSyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q not valid; sk-or-v1-0123456789abcdef; sk-ant-api03-abcdefghijkl; Bearer abc.def.ghi; use key_something and order-12345' );
+		// Con la forma de una clave de Google, pero montada aquí: escrita entera, los escáneres de secretos la dan por real.
+		$google = 'AIzaSy' . str_repeat( 'x', 33 );
+		$out    = Failure::scrub( 'API key ' . $google . ' not valid; sk-or-v1-0123456789abcdef; sk-ant-api03-abcdefghijkl; Bearer abc.def.ghi; use key_something and order-12345' );
 
 		$this->assertStringNotContainsString( 'AIzaSy', $out );
 		$this->assertStringNotContainsString( 'sk-or-v1', $out );

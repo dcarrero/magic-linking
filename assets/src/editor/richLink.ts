@@ -60,5 +60,5 @@ export function findOwnLink(
 	const matches = linkRuns( formats, url ).filter(
 		( run ) => text.slice( run.start, run.end ) === anchor
 	);
-	return matches.length === 1 ? matches[ 0 ] ?? null : null;
+	return matches.length === 1 ? ( matches[ 0 ] ?? null ) : null;
 }

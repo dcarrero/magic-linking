@@ -323,7 +323,7 @@ export function AnchorAdjuster( {
 				) }
 			</p>
 			{ /* El control es un grupo con foco propio: las flechas viven aquí y Tab sigue saliendo de él. */ }
-			{ /* eslint-disable jsx-a11y/no-noninteractive-tabindex, jsx-a11y/no-noninteractive-element-interactions */ }
+			{ /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */ }
 			<div
 				ref={ groupRef }
 				role="group"
@@ -335,7 +335,7 @@ export function AnchorAdjuster( {
 			>
 				{ parts }
 			</div>
-			{ /* eslint-enable jsx-a11y/no-noninteractive-tabindex, jsx-a11y/no-noninteractive-element-interactions */ }
+			{ /* eslint-enable jsx-a11y/no-noninteractive-element-interactions */ }
 			<div
 				id={ `${ id }-state` }
 				className="magiclinking-adjust__state"

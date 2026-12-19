@@ -73,7 +73,7 @@ final class EditorPanelTest extends WP_UnitTestCase {
 		$this->panel->enqueue_block_editor();
 
 		$this->assertTrue( wp_script_is( EditorPanel::HANDLE_BLOCK, 'enqueued' ) );
-		$inline = (string) wp_scripts()->get_data( EditorPanel::HANDLE_BLOCK, 'before' )[1];
+		$inline = wp_scripts()->get_inline_script_data( EditorPanel::HANDLE_BLOCK, 'before' );
 		$this->assertStringContainsString( '"postId":' . $post->ID, $inline );
 		$this->assertStringContainsString( '"mode":"block"', $inline );
 	}

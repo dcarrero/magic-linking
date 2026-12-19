@@ -146,7 +146,7 @@ export function TargetPhrasesBox( { postId }: { postId: number } ) {
 					),
 					long.slice( 0, 40 ),
 					limits.chars
-			  );
+				);
 	};
 	const blocked = drafts.some( ( draft ) => problem( draft ) !== '' );
 
@@ -192,7 +192,7 @@ export function TargetPhrasesBox( { postId }: { postId: number } ) {
 				const dropped =
 					result.removed.length > 0
 						? ' ' +
-						  sprintf(
+							sprintf(
 								/* translators: %s: list of repeated phrases the server did not keep. */
 								__(
 									'Not kept because they were repeated: %s.',
@@ -201,7 +201,7 @@ export function TargetPhrasesBox( { postId }: { postId: number } ) {
 								result.removed
 									.map( ( text ) => `“${ text }”` )
 									.join( ', ' )
-						  )
+							)
 						: '';
 				setStatus( message + dropped );
 			} )

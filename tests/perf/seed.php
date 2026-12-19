@@ -113,6 +113,8 @@ for ( $i = $existing + 1; $i <= $existing + $count; $i++ ) {
 	);
 	if ( 0 === $i % 500 ) {
 		$wpdb->query( 'COMMIT' );
+		// Sin esto la caché de objetos guarda todas las entradas creadas y agota los 128 MB.
+		wp_cache_flush_runtime();
 		echo "{$i}\n";
 	}
 }

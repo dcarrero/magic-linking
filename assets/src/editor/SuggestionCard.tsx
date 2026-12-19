@@ -231,7 +231,7 @@ export function SuggestionCard( {
 			: __(
 					'Suggestion dismissed. It will not be proposed again.',
 					'magic-linking'
-			  );
+				);
 		const canUndo = isAdded ? !! status.undo : true;
 		const inbound = direction === 'inbound';
 		// En las entrantes el destino es siempre la entrada que se edita: lo que distingue la fila es el origen.
@@ -283,12 +283,12 @@ export function SuggestionCard( {
 									'Linked',
 									'state of a suggestion that has been linked',
 									'magic-linking'
-							  )
+								)
 							: _x(
 									'Dismissed',
 									'state of a suggestion that has been dismissed',
 									'magic-linking'
-							  ) }
+								) }
 					</span>{ ' ' }
 					{ inbound ? (
 						<>
@@ -624,7 +624,7 @@ function AiNote( { mark, anchor, onUseAnchor }: AiNoteProps ) {
 									'magic-linking'
 								),
 								Math.round( mark.confidence * 100 )
-						  ) }
+							) }
 				</p>
 			) }
 			{ mark.improved && onUseAnchor && accepted === '' && (
@@ -645,13 +645,12 @@ function AiNote( { mark, anchor, onUseAnchor }: AiNoteProps ) {
 								onUseAnchor( mark.improved );
 							}
 						} }
-						aria-label={ sprintf(
-							/* translators: %s: anchor text the AI proposes. */
-							__( 'Use the anchor “%s”', 'magic-linking' ),
-							mark.improved.anchor
-						) }
 					>
 						{ __( 'Use this anchor', 'magic-linking' ) }
+						{ /* El nombre accesible empieza por el texto visible (WCAG 2.5.3). */ }
+						<span className="screen-reader-text">
+							{ `: ${ mark.improved.anchor }` }
+						</span>
 					</Button>
 				</p>
 			) }

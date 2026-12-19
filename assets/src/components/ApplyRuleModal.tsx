@@ -67,7 +67,7 @@ export function ApplyRuleModal( { rule, onClose }: Props ) {
 								'magic-linking'
 							),
 							response.items.length
-					  ),
+						),
 				'polite'
 			);
 		} catch ( e ) {
@@ -165,7 +165,7 @@ export function ApplyRuleModal( { rule, onClose }: Props ) {
 				? __(
 						'The link could not be put back automatically. Open the history to see why.',
 						'magic-linking'
-				  )
+					)
 				: __( 'Undone: the entry is back as it was.', 'magic-linking' );
 			setRow( item.post_id, {
 				status: bad ? 'done' : 'undone',
@@ -217,7 +217,7 @@ export function ApplyRuleModal( { rule, onClose }: Props ) {
 								),
 								items.length.toLocaleString(),
 								examined.toLocaleString()
-						  ) }
+							) }
 				</p>
 
 				{ narrowed && (

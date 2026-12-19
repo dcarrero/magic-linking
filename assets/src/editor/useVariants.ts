@@ -96,7 +96,7 @@ export function useVariants(
 									'magic-linking'
 								),
 								name
-						  )
+							)
 						: sprintf(
 								/* translators: %s: title of the entry where the link would go. */
 								__(
@@ -104,7 +104,7 @@ export function useVariants(
 									'magic-linking'
 								),
 								name
-						  );
+							);
 				} else {
 					const name = other?.target.title ?? '';
 					text = moved
@@ -115,7 +115,7 @@ export function useVariants(
 									'magic-linking'
 								),
 								name
-						  )
+							)
 						: sprintf(
 								/* translators: %s: title of the destination of the suggestion. */
 								__(
@@ -123,7 +123,7 @@ export function useVariants(
 									'magic-linking'
 								),
 								name
-						  );
+							);
 				}
 				speak( text, 'polite' );
 			}
@@ -211,7 +211,7 @@ export function useVariants(
 							seq: choice?.seq ?? 0,
 							sig: choice?.sig ?? '',
 							span,
-					  }
+						}
 					: undefined;
 			const chosen =
 				effective && optionsOf( item )[ effective.option ]

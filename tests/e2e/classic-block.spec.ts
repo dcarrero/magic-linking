@@ -374,10 +374,23 @@ test.describe( 'Classic block in Gutenberg', () => {
 		await page.getByRole( 'button', { name: 'Edit', exact: true } ).click();
 		const dialog = page.getByRole( 'dialog', { name: 'Classic Editor' } );
 		await expect( dialog ).toBeVisible();
+		// La ventana se ve antes de que TinyMCE termine de cargar: lo tecleado hasta entonces se pierde.
+		await page.waitForFunction( () => {
+			const { tinymce } = window as unknown as {
+				tinymce?: {
+					get: () => { initialized?: boolean; getContainer: () => Element | null }[];
+				};
+			};
+			return ( tinymce?.get() ?? [] ).some(
+				( editor ) =>
+					editor.initialized && editor.getContainer()?.closest( '[role="dialog"]' )
+			);
+		} );
 		const frame = dialog.frameLocator( 'iframe' ).first();
 		await frame.locator( 'body' ).click();
 		await page.keyboard.press( 'ControlOrMeta+End' );
 		await page.keyboard.type( ' TECLEADO.' );
+		await expect( frame.locator( 'body' ) ).toContainText( 'TECLEADO.' );
 		// Mientras el editor del bloque está abierto, el modal deja el panel inaccesible: no se puede enlazar con texto sin aplicar.
 		await expect(
 			page.getByRole( 'button', { name: /^Link to/ } )
@@ -530,7 +543,7 @@ test.describe( 'Classic block in Gutenberg', () => {
 			const card = cards.nth( i );
 			if ( ( ( await card.textContent() ) ?? '' ).includes( 'Recommended by the AI' ) ) {
 				recommended++;
-				const use = card.getByRole( 'button', { name: /^Use the anchor/ } );
+				const use = card.getByRole( 'button', { name: /^Use this anchor/ } );
 				if ( ( await use.count() ) > 0 ) {
 					await use.click();
 				}

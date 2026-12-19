@@ -340,7 +340,7 @@ export function SettingsTab( { onReindex, onOpenWizard, status }: Props ) {
 				? __(
 						'Settings saved. What Magic Linking reads has changed, so your site is being analyzed again.',
 						'magic-linking'
-				  )
+					)
 				: __( 'Settings saved.', 'magic-linking' );
 			setMessage( text );
 			speak( text, 'polite' );
@@ -814,10 +814,7 @@ export function SettingsTab( { onReindex, onOpenWizard, status }: Props ) {
 								) }
 								value={
 									String( values.history_retention_days ) as
-										| '0'
-										| '30'
-										| '90'
-										| '365'
+										'0' | '30' | '90' | '365'
 								}
 								options={ [
 									{
@@ -906,7 +903,7 @@ export function SettingsTab( { onReindex, onOpenWizard, status }: Props ) {
 										? __(
 												'WPML or Polylang already tell Magic Linking the language of each entry, so this option does nothing while one of them is active.',
 												'magic-linking'
-										  )
+											)
 										: sprintf(
 												/* translators: %d: minimum number of words an entry needs for its language to be detected. */
 												__(
@@ -914,7 +911,7 @@ export function SettingsTab( { onReindex, onOpenWizard, status }: Props ) {
 													'magic-linking'
 												),
 												data.detect_min_words
-										  )
+											)
 								}
 								disabled={ data.multilingual }
 								checked={ values.detect_language }

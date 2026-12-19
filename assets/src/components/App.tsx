@@ -84,7 +84,7 @@ export function App( {
 	const tab: Tab =
 		( initialTab === 'settings' || initialTab === 'rules' ) && ! canManage
 			? 'report'
-			: initialTab ?? 'report';
+			: ( initialTab ?? 'report' );
 	const [ refreshKey, setRefreshKey ] = useState( 0 );
 	const [ statusKey, setStatusKey ] = useState( 0 );
 	const [ status, setStatus ] = useState< StatusResponse | null >( null );

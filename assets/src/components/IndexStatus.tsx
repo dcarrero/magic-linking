@@ -185,7 +185,7 @@ export function IndexStatus( {
 								),
 								active.done.toLocaleString(),
 								active.total.toLocaleString()
-						  )
+							)
 						: sprintf(
 								/* translators: 1: entries done, 2: total entries. */
 								__(
@@ -194,7 +194,7 @@ export function IndexStatus( {
 								),
 								active.done.toLocaleString(),
 								active.total.toLocaleString()
-						  ) }
+							) }
 				</p>
 				<progress
 					aria-labelledby="magiclinking-progress-label"

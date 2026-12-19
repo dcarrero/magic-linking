@@ -132,7 +132,7 @@ export function FixBrokenModal( { row, mode, onClose, onFixed }: Props ) {
 										'magic-linking'
 									),
 									targets.data.items.length
-							  )
+								)
 							: '' }
 					</div>
 					{ targets.error && (

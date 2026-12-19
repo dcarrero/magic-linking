@@ -2,11 +2,7 @@
 import type { SettingsValues } from '../types';
 
 export type SettingsTabName =
-	| 'general'
-	| 'suggestions'
-	| 'links'
-	| 'ai'
-	| 'data';
+	'general' | 'suggestions' | 'links' | 'ai' | 'data';
 
 export const TAB_NAMES: SettingsTabName[] = [
 	'general',

@@ -53,7 +53,7 @@ export function PillarBox( { postId }: { postId: number } ) {
 						...current,
 						own: checked,
 						pillar: checked || current.external !== null,
-				  }
+					}
 				: current
 		);
 		api.setPillar( postId, checked )
@@ -100,7 +100,7 @@ export function PillarBox( { postId }: { postId: number } ) {
 			: __(
 					'Counts as pillar content because of that mark, whatever this box says.',
 					'magic-linking'
-			  );
+				);
 	}
 
 	return (

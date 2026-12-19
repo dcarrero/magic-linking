@@ -257,7 +257,7 @@ test.describe( 'AI through the connector', () => {
 		expect( anchor ).not.toBe( '' );
 		await expectAccessible( page, '.magiclinking-panel' );
 
-		await proposal.getByRole( 'button', { name: /^Use the anchor/ } ).click();
+		await proposal.getByRole( 'button', { name: /^Use this anchor/ } ).click();
 		await expect( card.locator( 'mark' ) ).toHaveText( new RegExp( `^\\p{L}+ ${ anchor }$`, 'u' ) );
 		const improved = ( await card.locator( 'mark' ).textContent() ) ?? '';
 		await expect( card.locator( '.magiclinking-card__ai-anchor' ) ).toBeFocused();
@@ -299,7 +299,7 @@ test.describe( 'AI through the connector', () => {
 			if ( text.includes( 'Recommended by the AI' ) ) {
 				recommended++;
 				const use = card.getByRole( 'button', {
-					name: /^Use the anchor/,
+					name: /^Use this anchor/,
 				} );
 				if ( ( await use.count() ) > 0 ) {
 					await use.click();

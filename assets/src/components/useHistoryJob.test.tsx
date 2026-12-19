@@ -107,11 +107,10 @@ describe( 'useHistoryJob', () => {
 		await tick( 3000 );
 		await tick( 9000 );
 		expect( mocked.historyJob ).toHaveBeenCalledTimes( 1 );
-		await act(
-			async () =>
-				resolvers[ 0 ]?.( {
-					job: make( { status: 'done', done: 10 } ),
-				} )
+		await act( async () =>
+			resolvers[ 0 ]?.( {
+				job: make( { status: 'done', done: 10 } ),
+			} )
 		);
 		await tick( 9000 );
 		expect( mocked.historyJob ).toHaveBeenCalledTimes( 1 );

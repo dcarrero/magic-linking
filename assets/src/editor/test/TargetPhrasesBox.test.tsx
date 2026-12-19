@@ -19,7 +19,6 @@ jest.mock( '@wordpress/a11y', () => ( {
 	speak: ( ...args: unknown[] ) => mockSpeak( ...args ),
 } ) );
 jest.mock( '@wordpress/components', () => {
-	// eslint-disable-next-line @typescript-eslint/no-var-requires
 	const { forwardRef } = require( 'react' );
 	return {
 		Button: forwardRef(
@@ -131,8 +130,8 @@ async function mount(): Promise< HTMLElement > {
 }
 
 const button = ( host: HTMLElement, name: string ) =>
-	Array.from( host.querySelectorAll( 'button' ) ).find(
-		( b ) => b.textContent?.includes( name )
+	Array.from( host.querySelectorAll( 'button' ) ).find( ( b ) =>
+		b.textContent?.includes( name )
 	) as HTMLButtonElement;
 
 async function type(

@@ -117,7 +117,7 @@ export function classicAdapter(
 				} else {
 					// Caja de etiquetas: un texto con los nombres, separados por el delimitador del idioma (el mismo que
 					// usa el núcleo en tags-box.js: `_x( ',', 'tag delimiter' ) || ','`). Son nombres, nunca IDs.
-					// eslint-disable-next-line @wordpress/i18n-text-domain -- Es la cadena del propio núcleo.
+
 					const delimiter = _x( ',', 'tag delimiter' ) || ',';
 					const field = document.querySelector< HTMLTextAreaElement >(
 						`textarea[name="tax_input[${ source.taxonomy }]"]`

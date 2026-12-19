@@ -119,7 +119,7 @@ export function RuleForm( { rule, options, onSaved, onCancel }: Props ) {
 				? await api.updateRule(
 						rule.id,
 						chosen === rule.target_id ? rest : input
-				  )
+					)
 				: await api.createRule( input );
 			onSaved( response.rule, ! rule );
 		} catch ( error ) {
@@ -235,7 +235,7 @@ export function RuleForm( { rule, options, onSaved, onCancel }: Props ) {
 											'magic-linking'
 										),
 										targets.data.items.length
-								  )
+									)
 								: '' }
 						</div>
 						{ targets.error && (
@@ -371,11 +371,11 @@ export function RuleForm( { rule, options, onSaved, onCancel }: Props ) {
 									'magic-linking'
 								),
 								limits.links_per_target
-						  )
+							)
 						: __(
 								'The most links this rule adds to one entry.',
 								'magic-linking'
-						  ) }
+							) }
 				</span>
 			</p>
 
