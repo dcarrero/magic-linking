@@ -32,7 +32,7 @@ export function SearchBox( {
 		? {}
 		: {
 				onSubmit: ( event: FormEvent ) => event.preventDefault(),
-		  };
+			};
 
 	return (
 		<Wrapper role="search" { ...wrapperProps }>

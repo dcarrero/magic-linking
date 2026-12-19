@@ -86,5 +86,5 @@ export function useCurrentLinks(
 		};
 	}, [ adapter, initial, signature ] );
 
-	return fresh && fresh.base === initial ? fresh.links : initial ?? [];
+	return fresh && fresh.base === initial ? fresh.links : ( initial ?? [] );
 }

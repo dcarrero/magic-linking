@@ -44,7 +44,7 @@ export class InsertionSync {
 	 * @param log  Cuenta de enlaces.
 	 * @param send Envía una lista al servidor.
 	 */
-	// eslint-disable-next-line no-useless-constructor -- Propiedades declaradas en los parámetros.
+
 	constructor(
 		private log: InsertionLog,
 		private send: Send

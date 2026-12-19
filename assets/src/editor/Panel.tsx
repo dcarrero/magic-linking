@@ -350,7 +350,7 @@ export function Panel( { adapter, boot, state, announce = true }: Props ) {
 																					.target
 																					.id,
 																		},
-																  ]
+																	]
 																: []
 													);
 													// Con otra frase u otro ancla elegidos, lo que opinó la IA ya no se refiere a lo que se ve.
@@ -400,7 +400,7 @@ export function Panel( { adapter, boot, state, announce = true }: Props ) {
 																		: aiLinkInfo(
 																				mark,
 																				aiAnchor
-																		  )
+																			)
 																)
 															}
 															onDismiss={ (
@@ -506,7 +506,7 @@ export function Panel( { adapter, boot, state, announce = true }: Props ) {
 																			row,
 																			row.original,
 																			state.inVariants
-																	  )
+																		)
 																	: undefined
 															}
 															direction="inbound"

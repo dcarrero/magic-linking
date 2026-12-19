@@ -29,7 +29,7 @@ function requiredNames( required: FilterName[] ): string {
 			style: 'long',
 			type: 'conjunction',
 		} ).format( list );
-	} catch ( e ) {
+	} catch {
 		return list.join( ', ' );
 	}
 }
@@ -133,11 +133,11 @@ export function EmptyState( {
 							),
 							// eslint-disable-next-line jsx-a11y/anchor-has-content -- El contenido lo pone createInterpolateElement.
 							{ a: <a href={ settingsUrl } /> }
-					  )
+						)
 					: __(
 							'If you want more, ask an administrator to change the filter in Settings → Suggestions.',
 							'magic-linking'
-					  ) }
+						) }
 			</p>
 		);
 	}
@@ -147,11 +147,11 @@ export function EmptyState( {
 				? __(
 						'There are no suggestions with enough confidence. This usually happens with very short entries or on a topic that has no other content on the site yet.',
 						'magic-linking'
-				  )
+					)
 				: __(
 						'No other entry has a sentence that fits a link to this one yet.',
 						'magic-linking'
-				  ) }
+					) }
 		</p>
 	);
 }

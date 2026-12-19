@@ -1,6 +1,6 @@
 {
   "name": "magic-linking",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Internal links report for WordPress: orphan pages, under-linked and over-linked entries, broken internal links.",
   "license": "GPL-2.0-or-later",
@@ -12,7 +12,7 @@
     "start": "wp-scripts start --webpack-src-dir=assets/src --output-path=assets/build",
     "lint:js": "wp-scripts lint-js assets/src",
     "typecheck": "tsc --noEmit",
-    "test:js": "wp-scripts test-unit-js --roots=assets/src",
+    "test:js": "wp-scripts test-unit-jest --roots=assets/src",
     "env": "wp-env",
     "plugin-check": "bash bin/plugin-check.sh",
     "zip": "bash bin/zip.sh",
@@ -28,6 +28,7 @@
     "@types/react-dom": "^18.3.7",
     "@wordpress/a11y": "^4.56.0",
     "@wordpress/api-fetch": "^7.56.0",
+    "@wordpress/babel-preset-default": "^10.4.1",
     "@wordpress/block-editor": "^18.1.0",
     "@wordpress/components": "^41.0.0",
     "@wordpress/compose": "^8.10.0",
@@ -36,13 +37,41 @@
     "@wordpress/dom-ready": "^4.57.0",
     "@wordpress/editor": "^15.2.0",
     "@wordpress/element": "^8.8.0",
-    "@wordpress/env": "^10.0.0",
+    "@wordpress/env": "^12.4.1",
     "@wordpress/html-entities": "^4.57.0",
     "@wordpress/i18n": "^6.29.0",
     "@wordpress/icons": "^18.0.0",
+    "@wordpress/jest-preset-default": "^12.51.1",
     "@wordpress/plugins": "^7.57.0",
     "@wordpress/rich-text": "^7.57.0",
-    "@wordpress/scripts": "^30.0.0",
+    "@wordpress/scripts": "^38.0.1",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "typescript": "^5.6.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "markdownlint-cli": "^0.50.1",
+    "katex": "^0.18.2",
+    "rimraf": "^6.1.5",
+    "express": {
+      "qs": "^6.16.1"
+    },
+    "npm-packlist": {
+      "glob": "^15.0.9"
+    },
+    "@jest/reporters": {
+      "glob": "^15.0.9"
+    },
+    "jest-config": {
+      "glob": "^15.0.9"
+    },
+    "jest-runtime": {
+      "glob": "^15.0.9"
+    },
+    "test-exclude": {
+      "glob": "^15.0.9",
+      "minimatch": "^11.0.8"
+    }
   }
 }

@@ -9,7 +9,7 @@ export interface Choice {
 	option: number;
 	/** Orden en que se eligió; la elección más reciente gana si dos tarjetas quieren la misma frase. */
 	seq: number;
-	/** Las frases de la sugerencia cuando se eligió ({@see signature}): si la lista cambia, la elección ya no vale. */
+	/** Las frases de la sugerencia cuando se eligió (`signature`): si la lista cambia, la elección ya no vale. */
 	sig: string;
 	span?: { start: number; end: number };
 	/** Avisos de ancla repetida del tramo ajustado, los que dio el servidor al comprobarlo. */

@@ -2,9 +2,9 @@
 Contributors: dcarrero
 Tags: internal links, link suggestions, auto links, orphan pages, broken links
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -284,6 +284,11 @@ Magic Linking does not collect personal data and sends nothing anywhere on its o
 
 == Changelog ==
 
+= 1.0.2 =
+* Tested with WordPress 7.2.
+* New: a link to what's next for the plugin in the footer of its own screens.
+* JavaScript compiled with up-to-date build tools.
+
 = 1.0.1 =
 * Security: the report, the broken links list and the CSV export only show the entries the current user can read (drafts, pending and private entries by other authors are left out), and the figures at the top match the lists.
 * Fix: a dismissed suggestion can be undone even if its target has since become private or unpublished.
@@ -378,6 +383,9 @@ Magic Linking does not collect personal data and sends nothing anywhere on its o
 * Requires WordPress 6.9 or later and bundles Action Scheduler 4.2.0.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Tested with WordPress 7.2. Nothing in your content changes.
 
 = 1.0.1 =
 Security update: the report, the broken links list and the CSV export only show what the current user can read. Nothing in your content changes.

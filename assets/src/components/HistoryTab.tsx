@@ -28,7 +28,7 @@ function retentionText( days: number ): string {
 					'magic-linking'
 				),
 				days.toLocaleString()
-		  )
+			)
 		: __( 'Changes are kept with no expiry date.', 'magic-linking' );
 }
 

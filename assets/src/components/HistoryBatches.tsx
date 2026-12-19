@@ -41,7 +41,7 @@ export function HistoryBatches( { onRetention }: Props ) {
 						? __(
 								'There are no changes in the history.',
 								'magic-linking'
-						  )
+							)
 						: sprintf(
 								/* translators: %s: number of batches. */
 								_n(
@@ -51,7 +51,7 @@ export function HistoryBatches( { onRetention }: Props ) {
 									'magic-linking'
 								),
 								response.items.length.toLocaleString()
-						  ),
+							),
 					'polite'
 				);
 			} )
@@ -126,7 +126,7 @@ export function HistoryBatches( { onRetention }: Props ) {
 							item.batch_id === batchId
 								? { ...group, job: group.job ?? item.job }
 								: item
-					  )
+						)
 					: previous.filter( ( item ) => item.batch_id !== batchId )
 			),
 		[]

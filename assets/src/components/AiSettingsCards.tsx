@@ -244,7 +244,7 @@ function budgetText( status: AiStatus ): string {
 		? `${ text } ${ __(
 				'The limit is reached: AI is paused until tomorrow and suggestions use the built-in engine.',
 				'magic-linking'
-		  ) }`
+			) }`
 		: text;
 }
 
@@ -331,7 +331,7 @@ function ConnectorStatus( { status, checking, onCheck }: ConnectorProps ) {
 							: __(
 									'Remote, at your provider',
 									'magic-linking'
-							  ) }
+								) }
 					</dd>
 				</div>
 			</dl>
@@ -340,7 +340,7 @@ function ConnectorStatus( { status, checking, onCheck }: ConnectorProps ) {
 					? __(
 							'The AI on this site is local: the text does not leave your server.',
 							'magic-linking'
-					  )
+						)
 					: sprintf(
 							/* translators: %s: name of the AI provider. */
 							__(
@@ -348,7 +348,7 @@ function ConnectorStatus( { status, checking, onCheck }: ConnectorProps ) {
 								'magic-linking'
 							),
 							provider
-					  ) }
+						) }
 			</p>
 			<p className="magiclinking-ai-actions">
 				<Button variant="secondary" href={ status.connectors_url }>
@@ -389,7 +389,7 @@ function Usage( { status }: { status: AiStatus } ) {
 				/* translators: %s: estimated cost in dollars. */
 				__( '%s (only models with a known price)', 'magic-linking' ),
 				money( usage.cost )
-		  )
+			)
 		: money( usage.cost );
 
 	return (

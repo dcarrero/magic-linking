@@ -253,12 +253,12 @@ export function sourceLabel(
 						"Another entry's panel · AI",
 						'history origin',
 						'magic-linking'
-				  )
+					)
 				: _x(
 						"Another entry's panel",
 						'history origin',
 						'magic-linking'
-				  );
+					);
 		case 'rule':
 			return ai
 				? _x( 'Automatic rule · AI', 'history origin', 'magic-linking' )
@@ -310,7 +310,7 @@ export function batchAiLabel( aiLinks = 0, links = 0 ): string {
 				),
 				aiLinks.toLocaleString(),
 				links.toLocaleString()
-		  )
+			)
 		: '';
 }
 

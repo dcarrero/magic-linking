@@ -339,11 +339,11 @@ export function HistoryGroupCard( { group, onChange }: Props ) {
 												? __(
 														'Loading…',
 														'magic-linking'
-												  )
+													)
 												: __(
 														'No links to show.',
 														'magic-linking'
-												  ) }
+													) }
 										</td>
 									</tr>
 								) }
@@ -395,11 +395,11 @@ export function HistoryGroupCard( { group, onChange }: Props ) {
 													? __(
 															'Undone',
 															'magic-linking'
-													  )
+														)
 													: __(
 															'In place',
 															'magic-linking'
-													  ) }
+														) }
 											</td>
 											<td>
 												<Button
@@ -416,7 +416,7 @@ export function HistoryGroupCard( { group, onChange }: Props ) {
 																		'magic-linking'
 																	),
 																	title
-															  )
+																)
 															: sprintf(
 																	/* translators: %s: entry title. */
 																	__(
@@ -424,7 +424,7 @@ export function HistoryGroupCard( { group, onChange }: Props ) {
 																		'magic-linking'
 																	),
 																	title
-															  )
+																)
 													}
 													onClick={ () =>
 														setPending( {
@@ -440,11 +440,11 @@ export function HistoryGroupCard( { group, onChange }: Props ) {
 														? __(
 																'Redo change',
 																'magic-linking'
-														  )
+															)
 														: __(
 																'Undo change',
 																'magic-linking'
-														  ) }
+															) }
 												</Button>
 											</td>
 										</tr>
@@ -544,7 +544,7 @@ function confirmText( pending: Pending, group: HistoryGroup ): string {
 						'magic-linking'
 					),
 					entryTitle( pending.change.post_title )
-			  )
+				)
 			: sprintf(
 					/* translators: %s: entry title. */
 					__(
@@ -552,7 +552,7 @@ function confirmText( pending: Pending, group: HistoryGroup ): string {
 						'magic-linking'
 					),
 					entryTitle( pending.change.post_title )
-			  );
+				);
 	}
 
 	if ( pending.mode === 'undo' ) {
@@ -643,11 +643,11 @@ function fixConfirmText( pending: Pending, group: HistoryGroup ): string {
 			? __(
 					'The link will be put back around its text, as it was.',
 					'magic-linking'
-			  )
+				)
 			: __(
 					'The link will point to its previous address again, and nothing else changes.',
 					'magic-linking'
-			  );
+				);
 		return (
 			base +
 			' ' +
@@ -663,7 +663,7 @@ function fixConfirmText( pending: Pending, group: HistoryGroup ): string {
 			: __(
 					'The new destination will be applied again.',
 					'magic-linking'
-			  ) ) +
+				) ) +
 		' ' +
 		__(
 			'Any entry edited in that spot since is left alone and listed.',

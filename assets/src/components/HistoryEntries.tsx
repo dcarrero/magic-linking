@@ -84,7 +84,7 @@ export function HistoryEntries( { onRetention, leading, exportUrl }: Props ) {
 							'magic-linking'
 						),
 						data.total.toLocaleString()
-				  ),
+					),
 			'polite'
 		);
 	}, [ data ] );
@@ -122,7 +122,7 @@ export function HistoryEntries( { onRetention, leading, exportUrl }: Props ) {
 							items: previous.items.map( ( item ) =>
 								item.post_id === postId ? entry : item
 							),
-					  }
+						}
 					: previous
 			);
 		},
@@ -320,11 +320,11 @@ export function HistoryEntries( { onRetention, leading, exportUrl }: Props ) {
 							? __(
 									'No entries match these filters.',
 									'magic-linking'
-							  )
+								)
 							: __(
 									'No changes yet. When you add a link with Magic Linking it will appear here, and you will be able to undo it.',
 									'magic-linking'
-							  ) }
+								) }
 					</p>
 				) }
 				{ items.map( ( entry ) => (

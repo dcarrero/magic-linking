@@ -122,7 +122,7 @@ const button = ( label: RegExp | string ) =>
 			? b.textContent === label
 			: label.test(
 					b.getAttribute( 'aria-label' ) ?? b.textContent ?? ''
-			  )
+				)
 	);
 const click = async ( label: RegExp | string ) => {
 	const target = button( label );

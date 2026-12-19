@@ -81,7 +81,7 @@ export function BrokenTab( {
 							'magic-linking'
 						),
 						data.total
-				  ),
+					),
 			'polite'
 		);
 		// Solo al llegar datos nuevos.
@@ -101,7 +101,7 @@ export function BrokenTab( {
 							),
 							row.anchor || __( '(no text)', 'magic-linking' ),
 							row.source_title
-					  )
+						)
 					: sprintf(
 							/* translators: 1: anchor text, 2: entry title. */
 							__(
@@ -110,7 +110,7 @@ export function BrokenTab( {
 							),
 							row.anchor || __( '(no text)', 'magic-linking' ),
 							row.source_title
-					  ),
+						),
 			batchId: response.batch_id,
 		} );
 		setVersion( ( value ) => value + 1 );
@@ -141,11 +141,11 @@ export function BrokenTab( {
 					? __(
 							'The link could not be put back automatically. Open the history to see why.',
 							'magic-linking'
-					  )
+						)
 					: __(
 							'Done: the link is back as it was.',
 							'magic-linking'
-					  ),
+						),
 				batchId: null,
 				error: bad,
 			} );

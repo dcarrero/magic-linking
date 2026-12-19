@@ -130,11 +130,11 @@ export function DataTable< Row, Key extends string >( {
 									? __(
 											'Sorted descending.',
 											'magic-linking'
-									  )
+										)
 									: __(
 											'Sorted ascending.',
 											'magic-linking'
-									  ) }
+										) }
 							</span>
 						) }
 					</a>

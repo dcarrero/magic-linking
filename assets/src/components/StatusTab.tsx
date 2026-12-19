@@ -45,12 +45,12 @@ export function budgetText( row: EngineTimingRow ): string {
 				/* translators: %s: the target, e.g. "target under 500.0 ms". */
 				__( 'Within budget (%s)', 'magic-linking' ),
 				target
-		  )
+			)
 		: sprintf(
 				/* translators: %s: the target, e.g. "target under 500.0 ms". */
 				__( 'Over budget (%s)', 'magic-linking' ),
 				target
-		  );
+			);
 }
 
 /**
@@ -115,7 +115,7 @@ export function StatusTab( { status: initial }: Props ) {
 		? [
 				[ __( 'Outgoing', 'magic-linking' ), timing.outgoing ],
 				[ __( 'Incoming', 'magic-linking' ), timing.incoming ],
-		  ]
+			]
 		: [];
 	const any = rows.some( ( [ , row ] ) => row.count > 0 );
 

@@ -221,7 +221,7 @@ export function ReportTab( {
 							'magic-linking'
 						),
 						data.total
-				  ),
+					),
 			'polite'
 		);
 		// Solo al llegar datos nuevos.
@@ -259,7 +259,7 @@ export function ReportTab( {
 									'magic-linking'
 								),
 								row.title
-						  )
+							)
 						: sprintf(
 								/* translators: %s: entry title. */
 								__(
@@ -267,7 +267,7 @@ export function ReportTab( {
 									'magic-linking'
 								),
 								row.title
-						  ),
+							),
 					'polite'
 				);
 				quiet.current = true;
@@ -282,11 +282,11 @@ export function ReportTab( {
 						? __(
 								'Could not exclude the entry from the analysis.',
 								'magic-linking'
-						  )
+							)
 						: __(
 								'Could not include the entry in the analysis again.',
 								'magic-linking'
-						  )
+							)
 				)
 			)
 			.finally( () =>
@@ -555,7 +555,7 @@ export function ReportTab( {
 								: __(
 										'Outbound suggestions',
 										'magic-linking'
-								  ) }
+									) }
 							{ title }
 						</button>
 					),
@@ -595,7 +595,7 @@ export function ReportTab( {
 							: __(
 									'Exclude from the analysis',
 									'magic-linking'
-							  ) }
+								) }
 						{ title }
 					</button>
 				),
@@ -680,11 +680,11 @@ export function ReportTab( {
 						? __(
 								'No entries are excluded from the analysis.',
 								'magic-linking'
-						  )
+							)
 						: __(
 								'No entries match these filters.',
 								'magic-linking'
-						  )
+							)
 				}
 				actions={
 					<>

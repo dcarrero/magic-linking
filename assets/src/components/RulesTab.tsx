@@ -449,7 +449,7 @@ export function RulesTab( { settingsUrl }: Props ) {
 											'magic-linking'
 										),
 										rule.phrases[ 0 ] ?? ''
-								  )
+									)
 								: sprintf(
 										/* translators: %s: main phrase of the rule. */
 										__(
@@ -457,7 +457,7 @@ export function RulesTab( { settingsUrl }: Props ) {
 											'magic-linking'
 										),
 										rule.phrases[ 0 ] ?? ''
-								  )
+									)
 						);
 					} }
 				/>

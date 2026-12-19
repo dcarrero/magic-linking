@@ -91,11 +91,10 @@ jest.mock( '../highlight', () => ( {
 } ) );
 jest.mock( '@wordpress/editor', () => ( { store: 'core/editor' } ) );
 
-// eslint-disable-next-line import/first
 import { gutenbergAdapter } from '../adapters/gutenberg';
-// eslint-disable-next-line import/first
+
 import * as rawHtml from '../rawHtml';
-// eslint-disable-next-line import/first
+
 import { clearHighlight, showHighlight } from '../highlight';
 
 /** Como `RichTextData` de WordPress 6.5: un objeto que se convierte en HTML con `toString()`. */

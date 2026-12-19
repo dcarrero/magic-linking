@@ -103,9 +103,8 @@ export function Wizard( { status, onStarted, onClose, onSeeOrphans }: Props ) {
 		if ( step === 1 && settings.data && types ) {
 			const same =
 				types.length === settings.data.settings.post_types.length &&
-				types.every(
-					( type ) =>
-						settings.data?.settings.post_types.includes( type )
+				types.every( ( type ) =>
+					settings.data?.settings.post_types.includes( type )
 				);
 			if ( ! same ) {
 				setBusy( true );
@@ -211,7 +210,7 @@ export function Wizard( { status, onStarted, onClose, onSeeOrphans }: Props ) {
 											: ( types ?? [] ).filter(
 													( name ) =>
 														name !== type.name
-											  )
+												)
 									)
 								}
 							/>
@@ -228,11 +227,11 @@ export function Wizard( { status, onStarted, onClose, onSeeOrphans }: Props ) {
 								? __(
 										'Your site is multilingual: we will link each language separately.',
 										'magic-linking'
-								  )
+									)
 								: __(
 										'Entries are only linked to others in the same language.',
 										'magic-linking'
-								  ) }
+									) }
 						</p>
 					) }
 				</StepContent>
