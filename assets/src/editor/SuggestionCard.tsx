@@ -645,13 +645,12 @@ function AiNote( { mark, anchor, onUseAnchor }: AiNoteProps ) {
 								onUseAnchor( mark.improved );
 							}
 						} }
-						aria-label={ sprintf(
-							/* translators: %s: anchor text the AI proposes. */
-							__( 'Use the anchor “%s”', 'magic-linking' ),
-							mark.improved.anchor
-						) }
 					>
 						{ __( 'Use this anchor', 'magic-linking' ) }
+						{ /* El nombre accesible empieza por el texto visible (WCAG 2.5.3). */ }
+						<span className="screen-reader-text">
+							{ `: ${ mark.improved.anchor }` }
+						</span>
 					</Button>
 				</p>
 			) }

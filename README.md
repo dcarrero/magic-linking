@@ -187,6 +187,7 @@ Issues and pull requests are welcome at [dcarrero/magic-linking](https://github.
 ### 1.0.2
 - Tested with WordPress 7.2.
 - "What's next for Magic Linking" link to the public roadmap in the footer of the plugin screens (F2-04, D-80).
+- Accessibility: the "Use this anchor" button of the AI suggestions is announced with its visible text (WCAG 2.5.3).
 - Development only: build tools updated (`@wordpress/scripts` 38, `@wordpress/env` 12, Jest 30) to close the Dependabot alerts. None of those packages is in the plugin ZIP.
 
 ### 1.0.1

@@ -287,6 +287,7 @@ Magic Linking does not collect personal data and sends nothing anywhere on its o
 = 1.0.2 =
 * Tested with WordPress 7.2.
 * New: a link to what's next for the plugin in the footer of its own screens.
+* Accessibility: the "Use this anchor" button is announced to screen readers with its visible text.
 * JavaScript compiled with up-to-date build tools.
 
 = 1.0.1 =
